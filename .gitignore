@@ -7,6 +7,7 @@ mcpp.lock
 /.huxerui/
 **/.huxerui/
 /.vs/
+/.agents/
 /.idea/
 /CMakeUserPresets.json
 /compile_commands.json

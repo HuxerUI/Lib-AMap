@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Map Preview
+Exec=example_map
+Icon=example_map
+Categories=Utility;
+Terminal=false

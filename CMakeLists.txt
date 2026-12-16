@@ -1,4 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
+
+# CMake initializes Apple deployment defaults during the first project() call.
+# Explicit settings and toolchains retain ownership of their target platform.
+if (CMAKE_HOST_APPLE AND (NOT CMAKE_SYSTEM_NAME OR CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+        AND NOT CMAKE_TOOLCHAIN_FILE AND "$ENV{CMAKE_TOOLCHAIN_FILE}" STREQUAL ""
+        AND NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET AND "$ENV{MACOSX_DEPLOYMENT_TARGET}" STREQUAL "")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS deployment target")
+endif ()
+
 project(lib_map VERSION 0.1.0 LANGUAGES NONE)
 
 option(HUXERUI_MAP_BUILD_VIEW "Build the HuxerUI map components" ON)
@@ -7,9 +16,6 @@ option(HUXERUI_MAP_BUILD_EXAMPLES "Build the map preview app" OFF)
 option(HUXERUI_MAP_ENABLE_AMAP "Enable the iOS AMap backend (Android includes both providers)" ON)
 option(HUXERUI_MAP_ENABLE_BAIDU "Enable the iOS Baidu backend (Android includes both providers)" ON)
 include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
-if(HUXERUI_PROJECT_PLAN_ONLY)
-    return()
-endif()
 
 set(_map_sources src/types.cpp)
 if(HUXERUI_MAP_BUILD_VIEW)
@@ -30,7 +36,11 @@ if(HUXERUI_MAP_BUILD_VIEW)
     else()
         list(APPEND _map_sources src/map_unavailable.cpp)
     endif()
-    huxerui_add_library(huxerui_map SOURCES ${_map_sources})
+    huxerui_add_library(huxerui_map
+        SOURCES ${_map_sources}
+        PUBLIC_INCLUDES
+            "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+            "$<INSTALL_INTERFACE:include>")
 else()
     add_library(huxerui_map STATIC ${_map_sources})
 endif()
@@ -41,9 +51,7 @@ endif()
 
 target_compile_features(huxerui_map PUBLIC cxx_std_20)
 set_target_properties(huxerui_map PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
-target_include_directories(huxerui_map PUBLIC
-    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>" "$<INSTALL_INTERFACE:include>"
-    PRIVATE src)
+target_include_directories(huxerui_map PRIVATE src)
 target_compile_options(huxerui_map PRIVATE
     "$<$<CXX_COMPILER_ID:MSVC>:/utf-8;/W4;/permissive->"
     "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>")
