@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Map Preview
-Exec=example_map
-Icon=example_map
+Name=AMap Preview
+Exec=example_amap
+Icon=example_amap
 Categories=Utility;
 Terminal=false

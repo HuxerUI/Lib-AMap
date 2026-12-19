@@ -139,19 +139,18 @@ android {
         buildConfig = true
     }
 
-    namespace = "org.huxerui.lib.map.preview"
+    namespace = "org.huxerui.lib.amap.preview"
     compileSdk = huxeruiCompileSdk
     ndkVersion = huxeruiNdkVersion
 
     defaultConfig {
-        applicationId = "org.huxerui.lib.map.preview"
+        applicationId = "org.huxerui.lib.amap.preview"
         minSdk = huxeruiMinSdk
         targetSdk = huxeruiTargetSdk
         versionCode = 1
         versionName = "1.0"
         manifestPlaceholders = [
-            amapApiKey: providers.environmentVariable("AMAP_ANDROID_API_KEY").getOrElse(mapLocalProperties.getProperty("amap.apiKey", "")),
-            baiduApiKey: providers.environmentVariable("BAIDU_ANDROID_API_KEY").getOrElse(mapLocalProperties.getProperty("baidu.apiKey", ""))
+            amapApiKey: providers.environmentVariable("AMAP_ANDROID_API_KEY").getOrElse(mapLocalProperties.getProperty("amap.apiKey", ""))
         ]
 
         if (huxeruiBuildSystem == "cmake") {
@@ -178,11 +177,6 @@ android {
             minifyEnabled = false
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
-    }
-
-    // Baidu's base AAR also ships libc++_shared; use the app's NDK runtime once.
-    packaging {
-        jniLibs { pickFirsts += ["**/libc++_shared.so"] }
     }
 
     compileOptions {

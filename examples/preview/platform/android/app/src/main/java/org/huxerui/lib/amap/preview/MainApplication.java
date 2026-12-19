@@ -1,4 +1,4 @@
-package org.huxerui.lib.map.preview;
+package org.huxerui.lib.amap.preview;
 
 import android.app.Application;
 import android.content.Context;

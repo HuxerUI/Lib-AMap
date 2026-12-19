@@ -8,9 +8,9 @@ if (HUXERUI_PROJECT_PLAN_OUTPUT)
 {
   "schema": 1,
   "kind": "app",
-  "name": "Map Preview",
-  "id": "org.huxerui.lib.map.preview",
-  "target": "example_map"
+  "name": "AMap Preview",
+  "id": "org.huxerui.lib.amap.preview",
+  "target": "example_amap"
 }
 ]=])
 endif ()

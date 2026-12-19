@@ -5,7 +5,7 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>$(DEVELOPMENT_LANGUAGE)</string>
   <key>CFBundleDisplayName</key>
-  <string>Map Preview</string>
+  <string>AMap Preview</string>
   <key>CFBundleExecutable</key>
   <string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key>
@@ -29,8 +29,6 @@
   <string>LaunchScreen</string>
   <key>HuxerUIAMapAPIKey</key>
   <string>$(AMAP_IOS_API_KEY)</string>
-  <key>HuxerUIBaiduMapAPIKey</key>
-  <string>$(BAIDU_IOS_API_KEY)</string>
   <key>UISupportedInterfaceOrientations</key>
   <array>
     <string>UIInterfaceOrientationPortrait</string>

@@ -9,9 +9,9 @@
                         buildForAnalyzing="YES">
         <BuildableReference BuildableIdentifier="primary"
                             BlueprintIdentifier="000000000000000000000500"
-                            BuildableName="Map Preview.app"
-                            BlueprintName="example_map"
-                            ReferencedContainer="container:example_map.xcodeproj"/>
+                            BuildableName="AMap Preview.app"
+                            BlueprintName="example_amap"
+                            ReferencedContainer="container:example_amap.xcodeproj"/>
       </BuildActionEntry>
     </BuildActionEntries>
   </BuildAction>
@@ -31,9 +31,9 @@
     <BuildableProductRunnable runnableDebuggingMode="0">
       <BuildableReference BuildableIdentifier="primary"
                           BlueprintIdentifier="000000000000000000000500"
-                          BuildableName="Map Preview.app"
-                          BlueprintName="example_map"
-                          ReferencedContainer="container:example_map.xcodeproj"/>
+                          BuildableName="AMap Preview.app"
+                          BlueprintName="example_amap"
+                          ReferencedContainer="container:example_amap.xcodeproj"/>
     </BuildableProductRunnable>
   </LaunchAction>
   <ProfileAction buildConfiguration="Release"
@@ -44,9 +44,9 @@
     <BuildableProductRunnable runnableDebuggingMode="0">
       <BuildableReference BuildableIdentifier="primary"
                           BlueprintIdentifier="000000000000000000000500"
-                          BuildableName="Map Preview.app"
-                          BlueprintName="example_map"
-                          ReferencedContainer="container:example_map.xcodeproj"/>
+                          BuildableName="AMap Preview.app"
+                          BlueprintName="example_amap"
+                          ReferencedContainer="container:example_amap.xcodeproj"/>
     </BuildableProductRunnable>
   </ProfileAction>
   <AnalyzeAction buildConfiguration="Debug"/>

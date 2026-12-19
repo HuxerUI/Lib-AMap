@@ -1,7 +1,7 @@
 plugins { id "com.android.library" }
 
 android {
-    namespace = "org.huxerui.lib.map"
+    namespace = "org.huxerui.lib.amap"
     compileSdk = 36
     defaultConfig {
         minSdk = 23
@@ -16,8 +16,7 @@ android {
 }
 
 configurations { amapNative }
-def amapVersion = providers.gradleProperty("huxeruiMapAMapVersion").getOrElse("10.0.600")
-def baiduVersion = providers.gradleProperty("huxeruiMapBaiduVersion").getOrElse("8.2.0")
+def amapVersion = providers.gradleProperty("huxeruiAMapVersion").getOrElse("10.0.600")
 dependencies {
     if (rootProject.findProject(":HuxerUI") != null) {
         compileOnly project(":HuxerUI")
@@ -27,7 +26,6 @@ dependencies {
     }
     implementation "com.amap.api:3dmap:${amapVersion}"
     amapNative "com.amap.api:3dmap:${amapVersion}"
-    implementation "com.baidu.lbsyun:BaiduMapSDK_Map:${baiduVersion}"
 }
 def extractAMapNative = tasks.register("extractAMapNative", Sync) {
     from({ configurations.amapNative.collect { zipTree(it) } }) {
