@@ -18,7 +18,7 @@ if (ANDROID)
 elseif (IOS)
     list(APPEND map_sources platform/ios/src/map_ios.mm platform/ios/src/amap_ios.mm)
 else ()
-    list(APPEND map_sources platform/unsupported/map_unavailable.cpp)
+    list(APPEND map_sources src/map_unavailable.cpp)
 endif ()
 
 huxerui_add_library(huxerui_amap
@@ -41,12 +41,6 @@ target_compile_options(huxerui_amap PRIVATE
         "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>"
 )
 
-if (TARGET HuxerUI::huxerui_static)
-    target_link_libraries(huxerui_amap PUBLIC HuxerUI::huxerui_static)
-else ()
-    target_link_libraries(huxerui_amap PUBLIC HuxerUI::huxerui)
-endif ()
-
 if (IOS)
     include(cmake/iOSMapSDKs.cmake)
 endif ()
@@ -55,12 +49,18 @@ option(HUXERUI_AMAP_BUILD_TESTS "Build AMap tests" OFF)
 if (HUXERUI_AMAP_BUILD_TESTS)
     enable_testing()
 
+    if (TARGET HuxerUI::huxerui_static)
+        set(AMAP_TEST_FRAMEWORK HuxerUI::huxerui_static)
+    else ()
+        set(AMAP_TEST_FRAMEWORK HuxerUI::huxerui)
+    endif ()
+
     add_executable(amap_model_tests tests/model_tests.cpp)
-    target_link_libraries(amap_model_tests PRIVATE HuxerUI::AMap)
+    target_link_libraries(amap_model_tests PRIVATE HuxerUI::AMap ${AMAP_TEST_FRAMEWORK})
     add_test(NAME amap.model COMMAND amap_model_tests)
 
     add_executable(amap_payload_tests tests/payload_tests.cpp)
     target_include_directories(amap_payload_tests PRIVATE src)
-    target_link_libraries(amap_payload_tests PRIVATE HuxerUI::AMap)
+    target_link_libraries(amap_payload_tests PRIVATE HuxerUI::AMap ${AMAP_TEST_FRAMEWORK})
     add_test(NAME amap.payload COMMAND amap_payload_tests)
 endif ()
