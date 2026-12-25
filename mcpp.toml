@@ -14,7 +14,7 @@ namespace = "huxerui::amap"
 id        = "org.huxerui.lib.amap"
 
 [dependencies]
-huxerui.huxerui = "0.9.0"
+huxerui.huxerui = "0.9.5"
 
 [targets.huxerui_amap]
 kind = "lib"
